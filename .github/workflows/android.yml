@@ -42,7 +42,7 @@ jobs:
           java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle=app/build/outputs/bundle/release/app-release.aab
       - name: Upload diagnostics and native renders
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: host-reports-${{ github.run_id }}
           retention-days: 14
@@ -52,7 +52,7 @@ jobs:
             app/build/design/
             app/build/release-verification/
       - name: Upload candidates and test APKs
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unsigned-release-and-debug-${{ github.run_id }}
           retention-days: 7
@@ -93,7 +93,7 @@ jobs:
         run: python3 tools/validation/check_device_results.py app/build/outputs/androidTest-results --api ${{ matrix.api }}
       - name: Upload device reports even on failure
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: device-reports-api-${{ matrix.api }}-${{ github.run_id }}
           retention-days: 14
