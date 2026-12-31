@@ -152,7 +152,7 @@ dependencies {
   androidTestImplementation(libs.androidx.test.runner)
   androidTestImplementation(libs.androidx.test.espresso.core)
   // ATF's old transitive Material version references a removed AppCompat wrapper.
-  androidTestImplementation("com.google.android.material:material:1.13.0")
+  androidTestImplementation("com.google.android.material:material:1.14.0")
   androidTestImplementation("com.google.auto.value:auto-value-annotations:1.11.0")
 
   // Image loading and metadata
